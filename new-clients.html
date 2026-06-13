@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Clients — First Visit Guide &amp; Consultation | Lauren Khal Salon, Exeter</title>
+<meta name="description" content="New to Lauren Khal Salon? Your first-visit guide: what to expect, patch tests, and a consultation form so your first appointment starts with a plan.">
+<link rel="canonical" href="https://laurenkhal.co.uk/new-clients.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Lauren <span>Khal</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services &amp; Prices</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About Lauren</a></li>
+      <li><a href="new-clients.html" aria-current="page">New Clients</a></li>
+      <li><a href="book.html">Book</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <p class="eyebrow">New Clients</p>
+  <h1>Let's start properly</h1>
+  <p>Switching hairdressers is a small act of bravery. Here's exactly what your first visit looks like — and a form so we've already met, in a way, before you sit down.</p>
+</header>
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <h2>Your first visit, step by step</h2>
+    <ol class="steps">
+      <li><strong>Tell me about your hair</strong><span>Fill in the consultation form below — history, hopes, the haircut you've never forgiven. Photos welcome.</span></li>
+      <li><strong>I'll reply personally</strong><span>Within a working day, with honest thoughts, a price, and appointment options. Colour clients: we'll sort your patch test (48h before).</span></li>
+      <li><strong>The appointment starts with tea, not scissors</strong><span>First 15 minutes is talking and listening. We agree the plan before anything happens.</span></li>
+      <li><strong>You leave with a roadmap</strong><span>Photos on file, formula saved, and a realistic plan for where your hair goes next.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="consult" style="background:var(--blush-pale);padding-top:3rem">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow">Consultation Form</p>
+    <h2>Introduce me to your hair</h2>
+    <!-- SETUP: replace YOUR_FORM_ID with your Formspree form ID -->
+    <form class="form-card" id="consult-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="field-row">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field">
+        <label for="interest">What are you thinking about?</label>
+        <select id="interest" name="interest" required>
+          <option value="">Choose…</option>
+          <option>Balayage / colour</option><option>Cut / restyle</option>
+          <option>Colour correction</option><option>Occasion hair</option><option>Honestly, advise me</option>
+        </select>
+      </div>
+      <div class="field"><label for="history">Your hair's recent history</label><textarea id="history" name="history" rows="3" placeholder="Colour in the last 2 years? Box dye? Last cut? Anything I should know" required></textarea></div>
+      <div class="field"><label for="hopes">What would make you grin in the mirror?</label><textarea id="hopes" name="hopes" rows="3" placeholder="Describe it, or paste links to inspiration photos"></textarea></div>
+      <button class="btn btn--gold" type="submit" style="width:100%">Send to Lauren</button>
+      <p class="form-note">Goes straight to Lauren, not a booking system. Expect a personal reply within one working day.</p>
+      <div class="form-success" id="form-success">Lovely to meet you — I'll reply personally within a working day. — L ✨</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><strong style="color:#fff;font-family:var(--serif)">Lauren Khal Salon</strong> · St Thomas, Exeter · <a href="tel:+441392000000">01392 000 000</a></p>
+  <div class="foot-links"><a href="index.html">Home</a><a href="services.html">Services &amp; Prices</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="book.html">Book</a></div>
+  <p>New client consultation · Hairdresser St Thomas Exeter</p>
+</footer>
+
+<script>
+const f=document.getElementById('consult-form');
+f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});
+if(r.ok){f.reset();document.getElementById('form-success').style.display='block';b.textContent='Sent ✓';}else throw 0;}
+catch{b.disabled=false;b.textContent='Send to Lauren';alert("That didn't send — please call 01392 000 000.");}});
+</script>
+</body>
+</html>
